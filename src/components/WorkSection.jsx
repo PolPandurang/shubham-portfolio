@@ -16,13 +16,12 @@ function getRoleRank(project) {
 function ProjectCard({ project, idx, featured, onSelectProject }) {
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.85, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.5, delay: Math.min(idx * 0.05, 0.2), ease: [0.22, 1, 0.36, 1] }}
       onClick={() => onSelectProject(project)}
-      className={`group relative flex cursor-pointer flex-col transition-all duration-300 ${
+      className={`group relative flex cursor-pointer flex-col transition-colors duration-300 ${
         featured
           ? 'border border-[#dc1430]/35 bg-[#0c0c0c] shadow-[0_18px_50px_rgba(0,0,0,0.45)] hover:border-[#dc1430]'
           : 'border border-white/10 bg-[#090909] hover:border-white/30'
@@ -64,7 +63,7 @@ function ProjectCard({ project, idx, featured, onSelectProject }) {
 
         {/* Top-left number + role badge */}
         <div className="absolute left-4 top-4 flex items-center gap-2">
-          <span className="font-mono-tech border border-white/15 bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f2efe9] backdrop-blur-sm">
+          <span className="font-mono-tech border border-white/15 bg-black/75 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f2efe9]">
             {project.number}
           </span>
           {featured ? (
@@ -72,21 +71,21 @@ function ProjectCard({ project, idx, featured, onSelectProject }) {
               DOP
             </span>
           ) : (
-            <span className="font-mono-tech border border-white/15 bg-black/65 px-2.5 py-1 text-[9px] uppercase tracking-[0.18em] text-[#c2beb6] backdrop-blur-sm">
+            <span className="font-mono-tech border border-white/15 bg-black/75 px-2.5 py-1 text-[9px] uppercase tracking-[0.18em] text-[#c2beb6]">
               {project.role.includes('Assistant') ? 'ASST. CAM' : '2ND DOP'}
             </span>
           )}
         </div>
 
         {/* Top-right platform & aspect badge */}
-        <span className="font-mono-tech absolute right-4 top-4 bg-black/65 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#d4d0c8] backdrop-blur-sm">
+        <span className="font-mono-tech absolute right-4 top-4 bg-black/75 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#d4d0c8]">
           {project.platform} · {project.aspect}
         </span>
 
         {/* Center play reveal */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <span
-            className={`flex items-center justify-center border bg-black/60 text-white backdrop-blur-sm transition-colors ${
+            className={`flex items-center justify-center border bg-black/70 text-white transition-colors ${
               featured
                 ? 'h-14 w-14 border-[#dc1430] bg-[#dc1430]/90'
                 : 'h-11 w-11 border-white/40 group-hover:border-[#dc1430] group-hover:bg-[#dc1430]'
