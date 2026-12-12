@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #060606;
+  --bg-surface: #0d0d0d;
+  --bg-elevated: #141414;
+  --text-bone: #f2efe9;
+  --text-muted: #9a9791;
+  --accent-crimson: #dc1430;
+  --accent-crimson-hover: #f21d3b;
+  --grid-line: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-bone);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060606;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2b2a28;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-crimson);
+  }
+}
+
+.font-display {
+  font-family: 'Big Shoulders Display', 'Antonio', sans-serif;
+}
+
+.font-condensed {
+  font-family: 'Antonio', 'Big Shoulders Display', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Subtle 35mm cinema grain overlay */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Hero portrait vignette blending the B&W photo seamlessly into pure obsidian */
+.hero-portrait-vignette {
+  background:
+    radial-gradient(ellipse 46% 62% at 48% 42%, rgba(6, 6, 6, 0.04) 0%, rgba(6, 6, 6, 0.58) 60%, rgba(6, 6, 6, 0.96) 86%, #060606 100%),
+    linear-gradient(90deg, #060606 0%, rgba(6, 6, 6, 0.85) 14%, rgba(6, 6, 6, 0.08) 34%, rgba(6, 6, 6, 0.08) 66%, rgba(6, 6, 6, 0.86) 86%, #060606 100%),
+    linear-gradient(180deg, rgba(6, 6, 6, 0.82) 0%, rgba(6, 6, 6, 0.14) 22%, rgba(6, 6, 6, 0.18) 64%, rgba(6, 6, 6, 0.95) 95%, #060606 100%);
+}
+
+/* Subtle crimson spotlight glow behind the subject */
+.hero-rim-glow {
+  background: radial-gradient(circle at 49% 38%, rgba(220, 20, 48, 0.12) 0%, rgba(220, 20, 48, 0.03) 34%, transparent 65%);
+}
+
+@keyframes recPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-rec-pulse {
+  animation: recPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 68s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
